@@ -1,0 +1,67 @@
+/* ─── PORTFOLIO PAGE ─────────────────────────────────────────── */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.filter-btn {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 1rem;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.portfolio-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.portfolio-card img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.portfolio-card:hover img { transform: scale(1.04); }
+
+.portfolio-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(26,39,68,0.9));
+  padding: 1.5rem 1rem 1rem;
+  color: white;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: all 0.3s;
+}
+
+.portfolio-card:hover .portfolio-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.portfolio-overlay h5 { color: white; font-size: 0.95rem; margin: 0; }
+
+.portfolio-tag {
+  background: var(--olive);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.portfolio-item { transition: opacity 0.3s; }
+.portfolio-item.hidden { display: none; }

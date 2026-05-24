@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — Luminary Arts Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/orders.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/">✦ Luminary Arts</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="/portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/orders">Orders</a></li>
+        <li class="nav-item"><a class="nav-link" href="/reviews">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navButtons"></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>Orders</h1>
+    <p>Place a new order or track existing ones</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Tabs -->
+  <div class="order-tabs mb-4">
+    <button class="order-tab active" onclick="showOrderTab('place', this)">Place Order</button>
+    <button class="order-tab" onclick="showOrderTab('track', this)">My Orders</button>
+  </div>
+
+  <!-- PLACE ORDER -->
+  <div id="placeOrderSection">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="art-card">
+          <h4 class="mb-4">Place a New Order</h4>
+          <div id="orderAlert" class="alert-custom"></div>
+          <div id="orderSuccess" class="alert-custom alert-success" style="display:none;"></div>
+
+          <div class="mb-3">
+            <label class="form-label">Service Category</label>
+            <select class="form-select" id="orderCategory" onchange="updateServices()">
+              <option value="">— Select Category —</option>
+              <option value="2D Art & Game Design">2D Art & Game Design</option>
+              <option value="3D Art & Modeling">3D Art & Modeling</option>
+              <option value="Illustration Services">Illustration Services</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Merchandise Design">Merchandise Design</option>
+              <option value="Novel & Book Design">Novel & Book Design</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Specific Service</label>
+            <select class="form-select" id="orderService">
+              <option value="">— Select Category First —</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Package</label>
+            <select class="form-select" id="orderPackage" onchange="updatePrice()">
+              <option value="Basic">Basic</option>
+              <option value="Standard">Standard</option>
+              <option value="Pro">Pro</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Project Description</label>
+            <textarea class="form-control" id="orderDescription" rows="4" placeholder="Describe your project in detail..."></textarea>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Estimated Price</label>
+            <div class="price-display" id="priceDisplay">$15</div>
+          </div>
+
+          <!-- PAYMENT SECTION -->
+          <div class="payment-section mb-4">
+            <h5 class="mb-3">💳 Payment Details</h5>
+            <div class="mb-3">
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNumber" oninput="formatCard(this)">
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label">Expiry Date</label>
+                <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" id="cardExpiry">
+              </div>
+              <div class="col-6">
+                <label class="form-label">CVV</label>
+                <input type="text" class="form-control" placeholder="123" maxlength="3" id="cardCVV">
+              </div>
+            </div>
+            <p class="text-muted small mt-2">🔒 This is a dummy payment system. No real charges will be made.</p>
+          </div>
+
+          <button class="btn-olive w-100" onclick="placeOrder()">Confirm & Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY ORDERS -->
+  <div id="trackOrderSection" style="display:none;">
+    <div id="ordersListAlert" class="alert-custom alert-error" style="display:none;">Please login to view your orders.</div>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4"><h5>Luminary Arts Studio</h5><p>Professional digital artwork services.</p></div>
+      <div class="col-md-4"><h5>Quick Links</h5><div><a href="/services">Services</a></div><div><a href="/portfolio">Portfolio</a></div><div><a href="/pricing">Pricing</a></div></div>
+      <div class="col-md-4"><h5>Contact</h5><p>📧 hello@luminaryArts.studio</p><p>📞 +92 300 0000000</p><p>📍 Rawalpindi, Pakistan</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 LuminaryArts Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">✦ Luminary Arts</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body p-4">
+      <div class="d-flex gap-2 mb-4"><button class="auth-tab active" data-tab="login" onclick="switchTab('login')">Login</button><button class="auth-tab" data-tab="register" onclick="switchTab('register')">Register</button></div>
+      <div id="loginForm"><div id="loginAlert" class="alert-custom"></div><form id="loginFormEl"><div class="mb-3"><label class="form-label">Email</label><input type="email" id="loginEmail" class="form-control" required></div><div class="mb-3"><label class="form-label">Password</label><input type="password" id="loginPassword" class="form-control" required></div><button type="submit" class="btn-primary-custom w-100">Login</button></form></div>
+      <div id="registerForm" style="display:none;"><div id="registerAlert" class="alert-custom"></div><form id="registerFormEl"><div class="mb-3"><label class="form-label">Full Name</label><input type="text" id="regName" class="form-control" required></div><div class="mb-3"><label class="form-label">Email</label><input type="email" id="regEmail" class="form-control" required></div><div class="mb-3"><label class="form-label">Password</label><input type="password" id="regPassword" class="form-control" required></div><button type="submit" class="btn-primary-custom w-100">Create Account</button></form></div>
+    </div>
+  </div></div>
+</div>
+<style>
+.auth-tab{background:none;border:none;padding:.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;font-weight:500;}
+.auth-tab.active{color:var(--navy);border-bottom-color:var(--olive);}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Luminary Arts Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/">✦ Luminary Arts</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="/portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/orders">Orders</a></li>
+        <li class="nav-item"><a class="nav-link" href="/reviews">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navButtons"></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row g-5">
+    <div class="col-lg-5">
+      <h4 class="mb-4">Get in Touch</h4>
+      <div class="d-flex flex-column gap-3 mb-4">
+        <div class="art-card d-flex gap-3 align-items-start">
+          <span style="font-size:1.4rem;">📍</span>
+          <div><strong>Address</strong><p class="text-muted small mb-0 mt-1">Satellite Town, Rawalpindi, Punjab, Pakistan</p></div>
+        </div>
+        <div class="art-card d-flex gap-3 align-items-start">
+          <span style="font-size:1.4rem;">📧</span>
+          <div><strong>Email</strong><p class="text-muted small mb-0 mt-1">hello@luminaryArts.studio</p></div>
+        </div>
+        <div class="art-card d-flex gap-3 align-items-start">
+          <span style="font-size:1.4rem;">📞</span>
+          <div><strong>Phone</strong><p class="text-muted small mb-0 mt-1">+92 300 0000000</p></div>
+        </div>
+        <div class="art-card d-flex gap-3 align-items-start">
+          <span style="font-size:1.4rem;">🕐</span>
+          <div><strong>Office Hours</strong><p class="text-muted small mb-0 mt-1">Monday – Saturday, 10am – 8pm PKT</p></div>
+        </div>
+      </div>
+      <div style="background:var(--sky-light);border-radius:8px;height:180px;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:0.9rem;">
+        📍 Google Maps Placeholder
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="art-card">
+        <h4 class="mb-4">Send a Message</h4>
+        <div id="contactAlert" class="alert-custom"></div>
+        <div id="contactSuccess" class="alert-custom alert-success" style="display:none;">✅ Message sent! We'll get back to you soon.</div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" id="contactName" placeholder="Full Name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="contactEmail" placeholder="your@email.com">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-control" id="contactSubject" placeholder="How can we help?">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" id="contactMessage" rows="5" placeholder="Write your message here..."></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn-olive w-100" onclick="sendMessage()">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4"><h5>Luminary Arts Studio</h5><p>Professional digital artwork services.</p></div>
+      <div class="col-md-4"><h5>Quick Links</h5><div><a href="/services">Services</a></div><div><a href="/portfolio">Portfolio</a></div><div><a href="/pricing">Pricing</a></div></div>
+      <div class="col-md-4"><h5>Contact</h5><p>📧 hello@luminaryArts.studio</p><p>📞 +92 300 0000000</p><p>📍 Rawalpindi, Pakistan</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 LuminaryArts Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">✦ Luminary Arts</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body p-4">
+      <div class="d-flex gap-2 mb-4"><button class="auth-tab active" data-tab="login" onclick="switchTab('login')">Login</button><button class="auth-tab" data-tab="register" onclick="switchTab('register')">Register</button></div>
+      <div id="loginForm"><div id="loginAlert" class="alert-custom"></div><form id="loginFormEl"><div class="mb-3"><label class="form-label">Email</label><input type="email" id="loginEmail" class="form-control" required></div><div class="mb-3"><label class="form-label">Password</label><input type="password" id="loginPassword" class="form-control" required></div><button type="submit" class="btn-primary-custom w-100">Login</button></form></div>
+      <div id="registerForm" style="display:none;"><div id="registerAlert" class="alert-custom"></div><form id="registerFormEl"><div class="mb-3"><label class="form-label">Full Name</label><input type="text" id="regName" class="form-control" required></div><div class="mb-3"><label class="form-label">Email</label><input type="email" id="regEmail" class="form-control" required></div><div class="mb-3"><label class="form-label">Password</label><input type="password" id="regPassword" class="form-control" required></div><button type="submit" class="btn-primary-custom w-100">Create Account</button></form></div>
+    </div>
+  </div></div>
+</div>
+<style>
+.auth-tab{background:none;border:none;padding:.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;font-weight:500;}
+.auth-tab.active{color:var(--navy);border-bottom-color:var(--olive);}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/main.js"></script>
+<script>
+function sendMessage() {
+  const name = document.getElementById('contactName').value;
+  const email = document.getElementById('contactEmail').value;
+  const subject = document.getElementById('contactSubject').value;
+  const message = document.getElementById('contactMessage').value;
+  const alertEl = document.getElementById('contactAlert');
+  const success = document.getElementById('contactSuccess');
+  if (!name || !email || !message) {
+    alertEl.textContent = 'Please fill in all required fields.';
+    alertEl.className = 'alert-custom alert-error';
+    alertEl.style.display = 'block';
+    return;
+  }
+  alertEl.style.display = 'none';
+  success.style.display = 'block';
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactSubject').value = '';
+  document.getElementById('contactMessage').value = '';
+}
+</script>
+</body>
+</html>

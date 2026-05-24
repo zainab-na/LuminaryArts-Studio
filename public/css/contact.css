@@ -1,0 +1,9 @@
+.map-placeholder-box {
+    height: 250px;
+    background-color: #0d1b2a;
+    border: 1px dashed rgba(0, 180, 216, 0.4);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

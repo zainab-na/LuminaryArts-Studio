@@ -1,0 +1,90 @@
+/* ─── ADMIN PANEL ────────────────────────────────────────────── */
+.admin-sidebar {
+  background: var(--navy);
+  min-height: calc(100vh - 60px);
+  padding: 1.5rem 0;
+}
+
+.admin-nav { display: flex; flex-direction: column; gap: 0.25rem; padding: 0 0.75rem; }
+
+.admin-nav-item {
+  background: none;
+  border: none;
+  color: var(--sky);
+  padding: 0.65rem 1rem;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-nav-item:hover { background: var(--navy-mid); color: var(--white); }
+.admin-nav-item.active { background: var(--olive); color: var(--navy); font-weight: 600; }
+
+.admin-main { padding: 2rem; }
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-table th {
+  background: var(--sky-light);
+  color: var(--navy);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover td { background: var(--sky-light); }
+
+.status-select {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.order-status-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.status-pending    { background: #fff3cd; color: #856404; }
+.status-accepted   { background: #d1ecf1; color: #0c5460; }
+.status-inprogress { background: #cce5ff; color: #004085; }
+.status-completed  { background: #d4edda; color: #155724; }
+.status-cancelled  { background: #f8d7da; color: #721c24; }
+.status-declined   { background: #e2e3e5; color: #383d41; }
+
+.btn-action {
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  margin: 0 2px;
+}
+
+.btn-accept { background: #d4edda; color: #155724; }
+.btn-decline { background: #f8d7da; color: #721c24; }
+.btn-delete { background: #e2e3e5; color: #383d41; }

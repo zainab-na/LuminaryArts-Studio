@@ -1,0 +1,149 @@
+/* ─── HOME PAGE ──────────────────────────────────────────────── */
+
+.hero-section {
+  background: var(--navy);
+  padding: 5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+  opacity: 0.4;
+}
+
+.hero-tag {
+  color: var(--olive);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: 3rem;
+  color: var(--white);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.hero-accent {
+  color: var(--olive-light);
+}
+
+.hero-sub {
+  color: var(--sky);
+  font-size: 1rem;
+  margin-top: 1rem;
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.hero-visual {
+  position: relative;
+  height: 280px;
+}
+
+.hero-card {
+  position: absolute;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+
+.hero-card img { display: block; width: 100%; }
+
+.hero-card-1 {
+  top: 0; right: 20px;
+  width: 280px;
+}
+
+.hero-card-2 {
+  bottom: 0; right: 200px;
+  width: 200px;
+  border: 3px solid var(--olive);
+}
+
+/* STATS */
+.stats-section {
+  background: var(--sky-light);
+  padding: 2.5rem 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* SERVICES */
+.section-tag {
+  color: var(--olive);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.service-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.service-link {
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--olive);
+  display: inline-block;
+  padding-bottom: 1px;
+}
+
+.service-link:hover { color: var(--olive); }
+
+/* CTA */
+.cta-section {
+  background: var(--sky-light);
+  padding: 4rem 0;
+}
+
+.cta-section h2 { color: var(--navy); }
+.cta-section p { color: var(--gray); }
+
+/* AUTH TABS */
+.auth-tab {
+  background: none;
+  border: none;
+  padding: 0.4rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--gray);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+
+.auth-tab.active {
+  color: var(--navy);
+  border-bottom-color: var(--olive);
+}
