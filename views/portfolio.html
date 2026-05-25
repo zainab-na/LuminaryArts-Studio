@@ -37,8 +37,9 @@
 </div>
 
 <div class="container">
+
   <!-- Filter Buttons -->
-  <div class="filter-bar mb-4">
+  <div class="filter-bar mb-3">
     <button class="filter-btn active" onclick="filterPortfolio('all', this)">All</button>
     <button class="filter-btn" onclick="filterPortfolio('2d', this)">2D Art</button>
     <button class="filter-btn" onclick="filterPortfolio('3d', this)">3D Art</button>
@@ -48,89 +49,123 @@
     <button class="filter-btn" onclick="filterPortfolio('book', this)">Book Design</button>
   </div>
 
+  <!-- Recent Projects Heading -->
+  <h4 class="mb-4 mt-2" style="color:var(--navy);">Recent Projects</h4>
+
   <!-- Portfolio Grid -->
   <div class="row g-4" id="portfolioGrid">
+
     <div class="col-md-4 portfolio-item" data-category="2d">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/b8d4e8/1a2744?text=Character+Design" alt="Character Design">
+      <div class="portfolio-card" style="background: var(--sky);">
+        <img src="/images/2dchar.png" alt="2D Character Design">
         <div class="portfolio-overlay">
           <span class="portfolio-tag">2D Art</span>
           <h5>Character Design</h5>
         </div>
       </div>
     </div>
-    <div class="col-md-4 portfolio-item" data-category="graphic">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/c8b84a/1a2744?text=Logo+Design" alt="Logo Design">
-        <div class="portfolio-overlay">
-          <span class="portfolio-tag">Graphic Design</span>
-          <h5>Logo Design</h5>
-        </div>
-      </div>
-    </div>
+
     <div class="col-md-4 portfolio-item" data-category="3d">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/1a2744/daeaf4?text=3D+Character" alt="3D Character">
+      <div class="portfolio-card" style="background: var(--olive);">
+        <img src="/images/3dchar.png" alt="3D Character">
         <div class="portfolio-overlay">
           <span class="portfolio-tag">3D Art</span>
           <h5>3D Character Model</h5>
         </div>
       </div>
     </div>
-    <div class="col-md-4 portfolio-item" data-category="illustration">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/daeaf4/1a2744?text=Book+Cover" alt="Book Cover">
-        <div class="portfolio-overlay">
-          <span class="portfolio-tag">Illustration</span>
-          <h5>Book Cover Art</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 portfolio-item" data-category="merchandise">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/e8d870/1a2744?text=T-Shirt+Design" alt="T-Shirt">
-        <div class="portfolio-overlay">
-          <span class="portfolio-tag">Merchandise</span>
-          <h5>T-Shirt Design</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 portfolio-item" data-category="2d">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/b8d4e8/1a2744?text=Sprite+Animation" alt="Sprite">
-        <div class="portfolio-overlay">
-          <span class="portfolio-tag">2D Art</span>
-          <h5>Sprite Animation</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 portfolio-item" data-category="book">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/2d3f6b/daeaf4?text=Novel+Layout" alt="Novel">
-        <div class="portfolio-overlay">
-          <span class="portfolio-tag">Book Design</span>
-          <h5>Novel Layout</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 portfolio-item" data-category="graphic">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/c8b84a/1a2744?text=Poster+Design" alt="Poster">
-        <div class="portfolio-overlay">
-          <span class="portfolio-tag">Graphic Design</span>
-          <h5>Poster Design</h5>
-        </div>
-      </div>
-    </div>
+
     <div class="col-md-4 portfolio-item" data-category="3d">
-      <div class="portfolio-card">
-        <img src="https://placehold.co/400x300/1a2744/c8b84a?text=3D+Environment" alt="Environment">
+      <div class="portfolio-card" style="background: var(--sky-light);">
+        <img src="/images/3denviro.png" alt="3D Environment" style="object-fit: cover; padding: 0;">
         <div class="portfolio-overlay">
           <span class="portfolio-tag">3D Art</span>
           <h5>3D Environment</h5>
         </div>
       </div>
     </div>
+
+    <div class="col-md-4 portfolio-item" data-category="illustration">
+      <div class="portfolio-card" style="background: var(--olive-light);">
+        <img src="/images/cover.png" alt="Book Cover">
+        <div class="portfolio-overlay">
+          <span class="portfolio-tag">Illustration</span>
+          <h5>Book Cover Illustration</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 portfolio-item" data-category="graphic">
+      <div class="portfolio-card" style="background: var(--sky);">
+        <img src="/images/logo.png" alt="Logo Design">
+        <div class="portfolio-overlay">
+          <span class="portfolio-tag">Graphic Design</span>
+          <h5>Logo Design</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 portfolio-item" data-category="book">
+      <div class="portfolio-card" style="background: var(--olive);">
+        <img src="/images/novel.png" alt="Novel Layout">
+        <div class="portfolio-overlay">
+          <span class="portfolio-tag">Book Design</span>
+          <h5>Novel Layout Design</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 portfolio-item" data-category="graphic">
+      <div class="portfolio-card" style="background: var(--sky-light);">
+        <img src="/images/poster.png" alt="Poster Design">
+        <div class="portfolio-overlay">
+          <span class="portfolio-tag">Graphic Design</span>
+          <h5>Poster Design</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 portfolio-item" data-category="merchandise">
+      <div class="portfolio-card" style="background: var(--olive-light);">
+        <img src="/images/shirt.png" alt="T-Shirt Design">
+        <div class="portfolio-overlay">
+          <span class="portfolio-tag">Merchandise</span>
+          <h5>T-Shirt Design</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 portfolio-item" data-category="2d">
+      <div class="portfolio-card" style="background: var(--sky);">
+        <img src="/images/sprite.png" alt="Sprite Animation">
+        <div class="portfolio-overlay">
+          <span class="portfolio-tag">2D Art</span>
+          <h5>Sprite Animation</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editable Placeholders for Future Artwork -->
+    <div class="col-md-4 portfolio-item" data-category="all">
+      <div class="portfolio-card placeholder-card">
+        <div class="text-center">
+          <div class="placeholder-icon">+</div>
+          <p class="placeholder-text">Future Artwork</p>
+          <span class="placeholder-sub">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 portfolio-item" data-category="all">
+      <div class="portfolio-card placeholder-card">
+        <div class="text-center">
+          <div class="placeholder-icon">+</div>
+          <p class="placeholder-text">Future Artwork</p>
+          <span class="placeholder-sub">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -139,9 +174,9 @@
     <div class="row g-4">
       <div class="col-md-4"><h5>Luminary Arts Studio</h5><p>Professional digital artwork services.</p></div>
       <div class="col-md-4"><h5>Quick Links</h5><div><a href="/services">Services</a></div><div><a href="/portfolio">Portfolio</a></div><div><a href="/pricing">Pricing</a></div></div>
-      <div class="col-md-4"><h5>Contact</h5><p>📧 hello@luminaryArts.studio</p><p>📞 +92 300 0000000</p><p>📍 Rawalpindi, Pakistan</p></div>
+      <div class="col-md-4"><h5>Contact</h5><p>📧 hello@luminary.studio</p><p>📞 +92 300 0000000</p><p>📍 Rawalpindi, Pakistan</p></div>
     </div>
-    <div class="footer-bottom">© 2026 LuminaryArts Studio. All rights reserved.</div>
+    <div class="footer-bottom">© 2026 Luminary Arts Studio. All rights reserved.</div>
   </div>
 </footer>
 
@@ -162,5 +197,30 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js"></script>
 <script src="/js/portfolio.js"></script>
+<!-- Chat Bubble -->
+<div class="chat-bubble" id="chatBubble">
+    💬
+</div>
+
+<!-- Chat Window -->
+<div class="chat-window" id="chatWindow">
+
+    <div class="chat-header">
+        Live Support
+        <span id="closeChat">✖</span>
+    </div>
+
+    <div class="chat-messages">
+        <div class="bot-msg">
+            Hello! How can we help you today?
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type message...">
+        <button id="sendBtn">Send</button>
+    </div>
+
+</div>
 </body>
 </html>

@@ -105,3 +105,89 @@ document.addEventListener('DOMContentLoaded', () => {
   if (loginForm) loginForm.addEventListener('submit', handleLogin);
   if (registerForm) registerForm.addEventListener('submit', handleRegister);
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  checkSession();
+
+  const loginForm = document.getElementById('loginFormEl');
+  const registerForm = document.getElementById('registerFormEl');
+
+  if (loginForm) loginForm.addEventListener('submit', handleLogin);
+  if (registerForm) registerForm.addEventListener('submit', handleRegister);
+
+  // CHAT SYSTEM
+
+  const chatBubble = document.getElementById("chatBubble");
+  const chatWindow = document.getElementById("chatWindow");
+  const closeChat = document.getElementById("closeChat");
+
+  const sendBtn = document.getElementById("sendBtn");
+  const chatInput = document.getElementById("chatInput");
+  const chatMessages = document.querySelector(".chat-messages");
+
+  // Open Chat
+  if(chatBubble){
+    chatBubble.addEventListener("click", () => {
+      chatWindow.style.display = "flex";
+    });
+  }
+
+  // Close Chat
+  if(closeChat){
+    closeChat.addEventListener("click", () => {
+      chatWindow.style.display = "none";
+    });
+  }
+
+  // Send Message
+  if(sendBtn){
+  sendBtn.addEventListener("click", () => {
+    const text = chatInput.value.trim();
+    if(text === "") return;
+
+    // User message
+    const msg = document.createElement("div");
+    msg.classList.add("user-msg");
+    msg.textContent = text;
+    chatMessages.appendChild(msg);
+    chatInput.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Typing indicator
+    const typing = document.createElement("div");
+    typing.classList.add("bot-msg");
+    typing.textContent = "Support is typing...";
+    typing.id = "typingIndicator";
+    chatMessages.appendChild(typing);
+
+    // Auto reply after 1.5 seconds
+    setTimeout(() => {
+      typing.remove();
+      const reply = document.createElement("div");
+      reply.classList.add("bot-msg");
+      reply.textContent = getAutoReply(text);
+      chatMessages.appendChild(reply);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 1500);
+  });
+}
+
+});
+
+function getAutoReply(message) {
+  const msg = message.toLowerCase();
+  if (msg.includes("price") || msg.includes("cost") || msg.includes("how much"))
+    return "Our prices start from $10! Check our Pricing page for details. 😊";
+  if (msg.includes("order") || msg.includes("place"))
+    return "You can place an order from our Orders page. Login required!";
+  if (msg.includes("how long") || msg.includes("delivery") || msg.includes("time"))
+    return "Delivery takes 3-7 days depending on your package.";
+  if (msg.includes("hello") || msg.includes("hi") || msg.includes("hey"))
+    return "Hello! Welcome to Luminary Arts Studio. How can I help you? 😊";
+  if (msg.includes("cancel"))
+    return "You can cancel a Pending order from your Orders page.";
+  if (msg.includes("contact") || msg.includes("email"))
+    return "You can reach us at hello@luminary.studio or via the Contact page!";
+  return "Thanks for your message! Our team will get back to you shortly. 😊";
+}

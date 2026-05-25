@@ -143,5 +143,30 @@ function sendMessage() {
   document.getElementById('contactMessage').value = '';
 }
 </script>
+<!-- Chat Bubble -->
+<div class="chat-bubble" id="chatBubble">
+    💬
+</div>
+
+<!-- Chat Window -->
+<div class="chat-window" id="chatWindow">
+
+    <div class="chat-header">
+        Live Support
+        <span id="closeChat">✖</span>
+    </div>
+
+    <div class="chat-messages">
+        <div class="bot-msg">
+            Hello! How can we help you today?
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type message...">
+        <button id="sendBtn">Send</button>
+    </div>
+
+</div>
 </body>
 </html>
